@@ -1,0 +1,1066 @@
+'use strict';
+
+/* ==========================================================================
+   1. BUSINESS CONFIGURATION (Edit your details once right here)
+   ========================================================================== */
+const BUSINESS_CONFIG = {
+  brandName: 'SANTEK',
+  phone: '+91 8111902730, +91 8138048474',
+  email: 'santekkerala@gmail.com',
+  address: '[YOUR ADDRESS]',
+  whatsappNumber: '[YOUR WHATSAPP NUMBER]',
+  websiteUrl: '[YOUR WEBSITE URL]',
+  workingHours: 'Mon-Sat 9:00 AM - 6:00 PM',
+  // Optional: Paste a Google Maps embed URL (https://www.google.com/maps/embed?...)
+  mapEmbedUrl: '',
+  // Default Formspree endpoint placeholder. Replace [YOUR_FORMSPREE_ID] with your Formspree ID,
+  // or leave as-is to fall back automatically to a pre-filled mailto: email draft.
+  formEndpoint: 'https://formspree.io/f/[YOUR_FORMSPREE_ID]',
+};
+
+/* ==========================================================================
+   2. PRODUCT CATALOGUE DATA (Add, edit, or remove products here)
+   ========================================================================== */
+const PRODUCT_CATALOG = [
+  {
+    id: 'iron-removal-media',
+    title: 'IRON REMOVAL MEDIA',
+    filterGroup: 'media-cartridges',
+    iconType: 'iron',
+    image: 'assets/products/iron-removal-media.jpg',
+    alt: 'SANTEK iron removal media for borewell and groundwater treatment',
+    shortDescription:
+      'Specialized catalytic filtration media formulated to oxidize and trap dissolved iron from borewell and raw water.',
+    enquiryName: 'Iron Removal Media',
+  },
+  {
+    id: 'mno2',
+    title: 'MNO2',
+    filterGroup: 'media-cartridges',
+    iconType: 'mno2',
+    image: 'assets/products/mno2.jpg',
+    alt: 'SANTEK MnO2 manganese dioxide water treatment media',
+    shortDescription:
+      'Manganese dioxide (MnO2) granular media used in pressure vessels for targeted iron, manganese, and hydrogen sulfide reduction.',
+    enquiryName: 'MnO2 (Manganese Dioxide Media)',
+  },
+  {
+    id: 'carbon-1050-iv',
+    title: 'CARBON 1050 IV',
+    filterGroup: 'media-cartridges',
+    iconType: 'carbon',
+    image: 'assets/products/carbon-1050-iv.jpg',
+    alt: 'SANTEK Carbon 1050 IV activated carbon filtration media',
+    shortDescription:
+      'High-activity 1050 IV activated carbon media for reducing chlorine, organic compounds, odor, and off-taste.',
+    enquiryName: 'Carbon 1050 IV',
+  },
+  {
+    id: 'dosing-pump',
+    title: 'DOSING PUMP',
+    filterGroup: 'membranes-pumps',
+    iconType: 'pump',
+    image: 'assets/products/dosing-pump.jpg',
+    alt: 'SANTEK chemical dosing pump for water treatment plants',
+    shortDescription:
+      'Precision chemical dosing pump built for controlled antiscalant, chlorine, and pH treatment injection in water systems.',
+    enquiryName: 'Dosing Pump',
+  },
+  {
+    id: 'booster-pump-100-gpd',
+    title: 'BOOSTER PUMP 100 GPD',
+    filterGroup: 'membranes-pumps',
+    iconType: 'pump',
+    image: 'assets/products/booster-pump-100-gpd.jpg',
+    alt: 'SANTEK 100 GPD RO booster pump for membrane feed pressure',
+    shortDescription:
+      'Quiet diaphragm booster pump providing steady operating pressure for 100 GPD RO membrane purification.',
+    enquiryName: 'Booster Pump 100 GPD',
+  },
+  {
+    id: 'frp-vessels',
+    title: 'FRP VESSELS',
+    filterGroup: 'vessels-valves',
+    iconType: 'frp',
+    image: 'assets/products/frp-vessels.jpg',
+    alt: 'SANTEK FRP pressure vessel range for water filtration systems',
+    shortDescription:
+      'Corrosion-resistant fiberglass pressure tanks built for residential, commercial, and industrial filtration media beds.',
+    variants: [
+      {
+        id: 'frp-844',
+        label: '844',
+        enquiryName: 'FRP Vessel 844',
+        description: 'Compact FRP pressure vessel suited for point-of-entry home and light-duty filter stages.',
+        image: 'assets/products/frp-844.jpg',
+        alt: 'SANTEK FRP Vessel 844 water treatment pressure tank',
+      },
+      {
+        id: 'frp-1054',
+        label: '1054',
+        enquiryName: 'FRP Vessel 1054',
+        description: 'Versatile FRP vessel sized for residential water softeners, carbon beds, and sediment systems.',
+        image: 'assets/products/frp-1054.jpg',
+        alt: 'SANTEK FRP Vessel 1054 pressure vessel',
+      },
+      {
+        id: 'frp-1248',
+        label: '1248',
+        enquiryName: 'FRP Vessel 1248',
+        description: 'Mid-capacity FRP tank designed for small commercial buildings and multi-unit properties.',
+        image: 'assets/products/frp-1248.jpg',
+        alt: 'SANTEK FRP Vessel 1248 filtration tank',
+      },
+      {
+        id: 'frp-1354',
+        label: '1354',
+        enquiryName: 'FRP Vessel 1354',
+        description: 'High-volume FRP vessel for commercial softening, iron removal, and carbon filtration setups.',
+        image: 'assets/products/frp-1354.jpg',
+        alt: 'SANTEK FRP Vessel 1354 water treatment tank',
+      },
+      {
+        id: 'frp-1354-4in',
+        label: '1354 (OPENING 4")',
+        enquiryName: 'FRP Vessel 1354 (Opening 4")',
+        description: '1354 vessel featuring a 4-inch top opening for high-flow valve assemblies and easier media loading.',
+        image: 'assets/products/frp-1354-opening-4.jpg',
+        alt: 'SANTEK FRP Vessel 1354 with 4 inch top opening',
+      },
+      {
+        id: 'frp-1465',
+        label: '1465',
+        enquiryName: 'FRP Vessel 1465',
+        description: 'Heavy-duty FRP pressure vessel engineered for industrial pre-treatment and RO plant skids.',
+        image: 'assets/products/frp-1465.jpg',
+        alt: 'SANTEK FRP Vessel 1465 industrial filter vessel',
+      },
+      {
+        id: 'frp-1665',
+        label: '1665',
+        enquiryName: 'FRP Vessel 1665',
+        description: 'Large-format FRP vessel supporting higher media volumes in commercial and industrial plants.',
+        image: 'assets/products/frp-1665.jpg',
+        alt: 'SANTEK FRP Vessel 1665 heavy-duty pressure vessel',
+      },
+    ],
+  },
+  {
+    id: 'multiport-valves',
+    title: 'MULTIPORT VALVES',
+    filterGroup: 'vessels-valves',
+    iconType: 'valve',
+    image: 'assets/products/multiport-valves.jpg',
+    alt: 'SANTEK multiport control valves for filter and softener vessels',
+    shortDescription:
+      'Precision manual multiport valves for smooth service, backwash, rinse, and regeneration cycles.',
+    variants: [
+      {
+        id: 'mpv-25nb',
+        label: '25 NB',
+        enquiryName: 'Multiport Valve 25 NB',
+        description: '25 NB filter multiport valve for standard residential and light commercial FRP vessels.',
+        image: 'assets/products/mpv-25nb.jpg',
+        alt: 'SANTEK Multiport Valve 25 NB for filter vessels',
+      },
+      {
+        id: 'mpv-40nb',
+        label: '40 NB',
+        enquiryName: 'Multiport Valve 40 NB',
+        description: '40 NB filter multiport valve built for higher flow commercial and industrial filtration lines.',
+        image: 'assets/products/mpv-40nb.jpg',
+        alt: 'SANTEK Multiport Valve 40 NB for industrial filter vessels',
+      },
+      {
+        id: 'mpv-25nb-softener',
+        label: '25 NB SOFTENER',
+        enquiryName: 'Multiport Valve 25 NB Softener',
+        description: '25 NB softener multiport valve with dedicated brine draw and regeneration positions.',
+        image: 'assets/products/mpv-25nb-softener.jpg',
+        alt: 'SANTEK 25 NB Softener Multiport Valve',
+      },
+      {
+        id: 'mpv-40nb-softener',
+        label: '40 NB SOFTENER',
+        enquiryName: 'Multiport Valve 40 NB Softener',
+        description: '40 NB softener multiport valve designed for larger resin beds and commercial softening.',
+        image: 'assets/products/mpv-40nb-softener.jpg',
+        alt: 'SANTEK 40 NB Softener Multiport Valve',
+      },
+      {
+        id: 'mpv-40nb-high-flow',
+        label: '40 NB HIGH FLOW',
+        enquiryName: 'Multiport Valve 40 NB High Flow',
+        description: 'High-flow 40 NB multiport valve engineered to minimize pressure drop on demanding plants.',
+        image: 'assets/products/mpv-40nb-high-flow.jpg',
+        alt: 'SANTEK 40 NB High Flow Multiport Valve',
+      },
+    ],
+  },
+  {
+    id: 'membrane',
+    title: 'MEMBRANE',
+    filterGroup: 'membranes-pumps',
+    iconType: 'membrane',
+    image: 'assets/products/ro-membrane.jpg',
+    alt: 'SANTEK reverse osmosis membranes for clean drinking water purification',
+    shortDescription:
+      'High-rejection RO membrane elements for domestic purifiers and compact commercial filtration units.',
+    variants: [
+      {
+        id: 'membrane-80-gpd',
+        label: '80 GPD',
+        enquiryName: 'Membrane 80 GPD',
+        description: '80 GPD reverse osmosis membrane element suited for daily household drinking water systems.',
+        image: 'assets/products/membrane-80-gpd.jpg',
+        alt: 'SANTEK 80 GPD RO Membrane element',
+      },
+      {
+        id: 'membrane-100-gpd',
+        label: '100 GPD',
+        enquiryName: 'Membrane 100 GPD',
+        description: '100 GPD reverse osmosis membrane delivering higher daily output for busy homes and offices.',
+        image: 'assets/products/membrane-100-gpd.jpg',
+        alt: 'SANTEK 100 GPD RO Membrane element',
+      },
+    ],
+  },
+  {
+    id: 'smps',
+    title: 'SMPS',
+    filterGroup: 'purifiers-electrical',
+    iconType: 'smps',
+    image: 'assets/products/smps.jpg',
+    alt: 'SANTEK SMPS power supply adapters for RO water purifiers',
+    shortDescription:
+      'Reliable switched-mode power supplies built to run RO booster pumps and solenoid valves steadily.',
+    variants: [
+      {
+        id: 'smps-plug-in',
+        label: 'PLUG IN TYPE',
+        enquiryName: 'SMPS Plug In Type',
+        description: 'Compact plug-in SMPS power unit for neat wall-socket installation on RO purifiers.',
+        image: 'assets/products/smps-plug-in.jpg',
+        alt: 'SANTEK Plug In Type SMPS power supply',
+      },
+      {
+        id: 'smps-type-g',
+        label: 'TYPE G CHARGER',
+        enquiryName: 'SMPS Type G Charger',
+        description: 'Type G plug SMPS charger unit designed for regions using standard Type G wall outlets.',
+        image: 'assets/products/smps-type-g.jpg',
+        alt: 'SANTEK Type G Charger SMPS adapter',
+      },
+    ],
+  },
+  {
+    id: 'sediment',
+    title: 'SEDIMENT',
+    filterGroup: 'media-cartridges',
+    iconType: 'sediment',
+    image: 'assets/products/sediment.jpg',
+    alt: 'SANTEK sediment filter cartridge for suspended particle removal',
+    shortDescription:
+      'Pre-filtration sediment cartridge that captures sand, silt, rust, and fine suspended debris to protect downstream stages.',
+    enquiryName: 'Sediment Filter',
+  },
+  {
+    id: 'mineral-cartridge',
+    title: 'MINERAL CARTRIDGE',
+    filterGroup: 'media-cartridges',
+    iconType: 'mineral',
+    image: 'assets/products/mineral-cartridge.jpg',
+    alt: 'SANTEK mineral cartridge for post-RO drinking water balance',
+    shortDescription:
+      'Post-purification mineral cartridge designed to replenish essential minerals and enhance purified water taste.',
+    enquiryName: 'Mineral Cartridge',
+  },
+  {
+    id: 'solenoid-valve',
+    title: 'SOLENOID VALVE',
+    filterGroup: 'purifiers-electrical',
+    iconType: 'solenoid',
+    image: 'assets/products/solenoid-valve.jpg',
+    alt: 'SANTEK solenoid valve for automated water purifier flow control',
+    shortDescription:
+      'Electrically actuated shut-off valve that controls inlet water flow reliably during purifier operation and standby.',
+    enquiryName: 'Solenoid Valve',
+  },
+  {
+    id: 'purifier',
+    title: 'PURIFIER',
+    filterGroup: 'purifiers-electrical',
+    iconType: 'purifier',
+    image: 'assets/products/purifier.jpg',
+    alt: 'SANTEK complete water purifier unit for homes and offices',
+    shortDescription:
+      'Complete multi-stage drinking water purifier unit built for convenient point-of-use installation in homes and offices.',
+    enquiryName: 'Water Purifier',
+  },
+];
+
+/* ==========================================================================
+   3. HELPERS (Safe DOM creation — no innerHTML with dynamic text)
+   ========================================================================== */
+function createSvgIcon(type) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 64 64');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('aria-hidden', 'true');
+
+  const circle = document.createElementNS(ns, 'circle');
+  circle.setAttribute('cx', '32');
+  circle.setAttribute('cy', '32');
+  circle.setAttribute('r', '20');
+  circle.setAttribute('stroke', '#3CC8E8');
+  circle.setAttribute('stroke-width', '2');
+
+  const inner = document.createElementNS(ns, 'path');
+  if (type === 'frp' || type === 'sediment' || type === 'mineral' || type === 'purifier') {
+    inner.setAttribute('d', 'M24 18h16v28H24z');
+  } else if (type === 'valve' || type === 'solenoid' || type === 'pump') {
+    inner.setAttribute('d', 'M18 32h28M32 18v28');
+  } else {
+    inner.setAttribute('d', 'M22 24h20v16H22z');
+  }
+  inner.setAttribute('stroke', '#C9B37E');
+  inner.setAttribute('stroke-width', '2');
+
+  svg.appendChild(circle);
+  svg.appendChild(inner);
+  return svg;
+}
+
+function createResilientImageBox(src, alt, label, iconType, isCompact) {
+  const wrapper = document.createElement('div');
+  wrapper.className = isCompact ? 'variant-thumb' : 'product-thumb';
+
+  const img = document.createElement('img');
+  img.src = src;
+  img.alt = alt;
+  img.loading = 'lazy';
+  img.setAttribute('referrerpolicy', 'no-referrer');
+
+  img.addEventListener('error', () => {
+    img.remove();
+    const fallback = document.createElement('div');
+    fallback.className = 'thumb-placeholder';
+    fallback.appendChild(createSvgIcon(iconType));
+
+    const titleEl = document.createElement('span');
+    titleEl.className = 'thumb-label';
+    titleEl.textContent = label;
+    fallback.appendChild(titleEl);
+
+    wrapper.appendChild(fallback);
+  });
+
+  wrapper.appendChild(img);
+  return wrapper;
+}
+
+function sanitizeInput(val, maxLen) {
+  return String(val || '').replace(/[<>]/g, '').trim().slice(0, maxLen);
+}
+
+/* ==========================================================================
+   4. INITIALIZATION
+   ========================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  const formLoadedAt = Date.now();
+  let activeFilter = 'all';
+  let searchQuery = '';
+  let expandedCategoryId = null;
+
+  // Populate business config placeholders safely with textContent
+  document.querySelectorAll('[data-config]').forEach((el) => {
+    const key = el.getAttribute('data-config');
+    if (key && BUSINESS_CONFIG[key]) {
+      el.textContent = BUSINESS_CONFIG[key];
+    }
+  });
+
+  const yearEl = document.getElementById('footer-year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  // Logo image fallback to spaced serif "SANTEK" text
+  document.querySelectorAll('.brand-link').forEach((link) => {
+    const img = link.querySelector('.brand-logo-img');
+    const fallback = link.querySelector('.brand-fallback');
+    if (img && fallback) {
+      img.addEventListener('error', () => {
+        img.hidden = true;
+        fallback.hidden = false;
+      });
+    }
+  });
+
+  // WhatsApp URLs
+  const waDigits = BUSINESS_CONFIG.whatsappNumber.replace(/[^\d]/g, '');
+  const waTarget = waDigits || BUSINESS_CONFIG.whatsappNumber;
+  const waHref = `https://wa.me/${encodeURIComponent(waTarget)}?text=${encodeURIComponent(
+    'Hello SANTEK, I would like a quote for water treatment products.'
+  )}`;
+  ['contact-whatsapp-btn', 'floating-whatsapp-btn'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.setAttribute('href', waHref);
+  });
+
+  // Optional Google Maps iframe when configured
+  if (BUSINESS_CONFIG.mapEmbedUrl && BUSINESS_CONFIG.mapEmbedUrl.startsWith('https://')) {
+    const mapContainer = document.getElementById('map-container');
+    if (mapContainer) {
+      mapContainer.textContent = '';
+      const iframe = document.createElement('iframe');
+      iframe.title = 'SANTEK Location Map';
+      iframe.src = BUSINESS_CONFIG.mapEmbedUrl;
+      iframe.loading = 'lazy';
+      iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+      mapContainer.appendChild(iframe);
+    }
+  }
+
+  // Sticky Header & Back to Top
+  const header = document.getElementById('site-header');
+  const backToTopBtn = document.getElementById('back-to-top');
+  const onScroll = () => {
+    const y = window.scrollY;
+    if (header) header.classList.toggle('is-scrolled', y > 24);
+    if (backToTopBtn) backToTopBtn.hidden = y <= 480;
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // Mobile Menu
+  const mobileToggle = document.getElementById('mobile-menu-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  if (mobileToggle && mobileNav) {
+    mobileToggle.addEventListener('click', () => {
+      const nextOpen = mobileNav.hidden;
+      mobileNav.hidden = !nextOpen;
+      mobileToggle.setAttribute('aria-expanded', String(nextOpen));
+    });
+
+    mobileNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileNav.hidden = true;
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobileNav.hidden) {
+        mobileNav.hidden = true;
+        mobileToggle.setAttribute('aria-expanded', 'false');
+        mobileToggle.focus();
+      }
+    });
+  }
+
+  // Scroll-Spy for active navigation highlight
+  const sections = document.querySelectorAll('main section[id]');
+  const navLinks = document.querySelectorAll('[data-nav]');
+  const spyObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navLinks.forEach((link) => {
+            link.classList.toggle('is-active', link.getAttribute('data-nav') === id);
+          });
+        }
+      });
+    },
+    { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+  );
+  sections.forEach((sec) => spyObserver.observe(sec));
+
+  // Section reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal-section');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  } else {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    revealEls.forEach((el) => revealObserver.observe(el));
+  }
+
+  // Accessible FAQ Accordion
+  const faqTriggers = document.querySelectorAll('.faq-trigger');
+  faqTriggers.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const wasOpen = btn.getAttribute('aria-expanded') === 'true';
+      faqTriggers.forEach((other) => {
+        other.setAttribute('aria-expanded', 'false');
+        const panelId = other.getAttribute('aria-controls');
+        const panel = panelId ? document.getElementById(panelId) : null;
+        if (panel) panel.hidden = true;
+      });
+      if (!wasOpen) {
+        btn.setAttribute('aria-expanded', 'true');
+        const targetId = btn.getAttribute('aria-controls');
+        const targetPanel = targetId ? document.getElementById(targetId) : null;
+        if (targetPanel) targetPanel.hidden = false;
+      }
+    });
+  });
+
+  // Populate Product Dropdown
+  const productSelect = document.getElementById('quote-product');
+  if (productSelect) {
+    PRODUCT_CATALOG.forEach((cat) => {
+      if (cat.variants && cat.variants.length > 0) {
+        cat.variants.forEach((variant) => {
+          const opt = document.createElement('option');
+          opt.value = variant.enquiryName;
+          opt.textContent = variant.enquiryName;
+          productSelect.appendChild(opt);
+        });
+      } else if (cat.enquiryName) {
+        const opt = document.createElement('option');
+        opt.value = cat.enquiryName;
+        opt.textContent = cat.enquiryName;
+        productSelect.appendChild(opt);
+      }
+    });
+    const customOpt = document.createElement('option');
+    customOpt.value = 'Custom System / Multiple Products';
+    customOpt.textContent = 'Custom System / Multiple Products';
+    productSelect.appendChild(customOpt);
+  }
+
+  // Enquire Handoff
+  function enquireForProduct(productName) {
+    if (productSelect) {
+      productSelect.value = productName;
+    }
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    const nameInput = document.getElementById('quote-name');
+    if (nameInput) {
+      window.setTimeout(() => nameInput.focus({ preventScroll: true }), 480);
+    }
+  }
+
+  // Render Products Grid with Row-Aware Full-Width Inline Mega-Panel
+  const productsGrid = document.getElementById('products-grid');
+  const productsEmpty = document.getElementById('products-empty');
+  const productCountEl = document.getElementById('product-count');
+  const lgMedia = window.matchMedia('(min-width: 1024px)');
+  const mdMedia = window.matchMedia('(min-width: 768px)');
+
+  function getGridColumns() {
+    if (lgMedia.matches) return 3;
+    if (mdMedia.matches) return 2;
+    return 1;
+  }
+
+  function getFilteredCategories() {
+    const q = searchQuery.trim().toLowerCase();
+    return PRODUCT_CATALOG.filter((cat) => {
+      const matchesFilter = activeFilter === 'all' || cat.filterGroup === activeFilter;
+      if (!matchesFilter) return false;
+      if (!q) return true;
+
+      const inCat =
+        cat.title.toLowerCase().includes(q) || cat.shortDescription.toLowerCase().includes(q);
+      const inVar =
+        cat.variants &&
+        cat.variants.some(
+          (v) =>
+            v.label.toLowerCase().includes(q) ||
+            v.enquiryName.toLowerCase().includes(q) ||
+            v.description.toLowerCase().includes(q)
+        );
+      return Boolean(inCat || inVar);
+    });
+  }
+
+  function buildMegaPanel(cat, query) {
+    const panel = document.createElement('div');
+    panel.id = `mega-panel-${cat.id}`;
+    panel.className = 'mega-panel';
+    panel.setAttribute('role', 'region');
+    panel.setAttribute('aria-label', `${cat.title} models`);
+
+    const headerBar = document.createElement('div');
+    headerBar.className = 'mega-panel-header';
+
+    const heading = document.createElement('h3');
+    heading.className = 'mega-panel-title';
+    heading.textContent = `${cat.title} — `;
+
+    const countSpan = document.createElement('span');
+    countSpan.className = 'mega-panel-count';
+    countSpan.textContent = `${cat.variants.length} Available Models`;
+    heading.appendChild(countSpan);
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'mega-panel-close';
+    closeBtn.setAttribute('aria-label', `Close ${cat.title} models`);
+    closeBtn.textContent = '\u2715';
+    closeBtn.addEventListener('click', () => {
+      expandedCategoryId = null;
+      renderProducts();
+    });
+
+    headerBar.appendChild(heading);
+    headerBar.appendChild(closeBtn);
+    panel.appendChild(headerBar);
+
+    const subGrid = document.createElement('div');
+    subGrid.className = 'mega-panel-grid';
+
+    cat.variants.forEach((variant) => {
+      const vCard = document.createElement('article');
+      const isMatch =
+        Boolean(query) &&
+        (variant.label.toLowerCase().includes(query) ||
+          variant.enquiryName.toLowerCase().includes(query) ||
+          variant.description.toLowerCase().includes(query));
+      vCard.className = isMatch ? 'variant-card is-match' : 'variant-card';
+
+      const topWrap = document.createElement('div');
+      topWrap.appendChild(
+        createResilientImageBox(variant.image, variant.alt, variant.label, cat.iconType, true)
+      );
+
+      const vTitle = document.createElement('h4');
+      vTitle.className = 'variant-title';
+      vTitle.textContent = variant.label;
+      topWrap.appendChild(vTitle);
+
+      const vDesc = document.createElement('p');
+      vDesc.className = 'variant-desc';
+      vDesc.textContent = variant.description;
+      topWrap.appendChild(vDesc);
+
+      const vBtn = document.createElement('button');
+      vBtn.type = 'button';
+      vBtn.className = 'btn btn-primary variant-enquire-btn';
+      vBtn.textContent = 'Enquire >';
+      vBtn.addEventListener('click', () => enquireForProduct(variant.enquiryName));
+
+      vCard.appendChild(topWrap);
+      vCard.appendChild(vBtn);
+      subGrid.appendChild(vCard);
+    });
+
+    panel.appendChild(subGrid);
+    return panel;
+  }
+
+  function renderProducts() {
+    if (!productsGrid) return;
+    productsGrid.textContent = '';
+
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = getFilteredCategories();
+
+    if (expandedCategoryId && !filtered.some((cat) => cat.id === expandedCategoryId)) {
+      expandedCategoryId = null;
+    }
+
+    if (productCountEl) {
+      productCountEl.textContent = `Showing ${filtered.length} of ${PRODUCT_CATALOG.length} categories`;
+    }
+
+    if (productsEmpty) {
+      productsEmpty.hidden = filtered.length > 0;
+    }
+
+    const cols = getGridColumns();
+    for (let i = 0; i < filtered.length; i += cols) {
+      const row = filtered.slice(i, i + cols);
+      let activeCategoryInRow = null;
+
+      row.forEach((cat) => {
+        const hasVariants = Boolean(cat.variants && cat.variants.length > 0);
+        const isExpanded = expandedCategoryId === cat.id && hasVariants;
+        if (isExpanded) {
+          activeCategoryInRow = cat;
+        }
+
+        const card = document.createElement('article');
+        card.className = isExpanded
+          ? 'glass-card product-card is-expanded'
+          : 'glass-card product-card';
+
+        card.appendChild(
+          createResilientImageBox(cat.image, cat.alt, cat.title, cat.iconType, false)
+        );
+
+        const head = document.createElement('div');
+        head.className = 'product-head';
+
+        const title = document.createElement('h3');
+        title.className = 'product-title';
+        title.textContent = cat.title;
+        head.appendChild(title);
+
+        if (hasVariants) {
+          const count = document.createElement('span');
+          count.className = 'variant-count';
+          count.textContent = `${cat.variants.length} sizes / models`;
+          head.appendChild(count);
+        }
+        card.appendChild(head);
+
+        const desc = document.createElement('p');
+        desc.className = 'product-desc';
+        desc.textContent = cat.shortDescription;
+        card.appendChild(desc);
+
+        const actions = document.createElement('div');
+        actions.className = 'product-actions';
+
+        if (hasVariants) {
+          const toggleBtn = document.createElement('button');
+          toggleBtn.type = 'button';
+          toggleBtn.className = 'expand-btn';
+          toggleBtn.setAttribute('aria-expanded', String(isExpanded));
+          toggleBtn.setAttribute('aria-controls', `mega-panel-${cat.id}`);
+
+          const btnLabel = document.createElement('span');
+          btnLabel.textContent = isExpanded ? 'Hide Products' : 'Show Products';
+          const chevron = document.createElement('span');
+          chevron.className = 'faq-chevron';
+          chevron.setAttribute('aria-hidden', 'true');
+
+          toggleBtn.appendChild(btnLabel);
+          toggleBtn.appendChild(chevron);
+
+          toggleBtn.addEventListener('click', () => {
+            expandedCategoryId = expandedCategoryId === cat.id ? null : cat.id;
+            renderProducts();
+          });
+
+          actions.appendChild(toggleBtn);
+        } else {
+          const enquireBtn = document.createElement('button');
+          enquireBtn.type = 'button';
+          enquireBtn.className = 'btn btn-primary btn-sm enquire-full-btn';
+          enquireBtn.textContent = 'Enquire >';
+          enquireBtn.addEventListener('click', () =>
+            enquireForProduct(cat.enquiryName || cat.title)
+          );
+          actions.appendChild(enquireBtn);
+        }
+
+        card.appendChild(actions);
+
+        if (isExpanded) {
+          const connector = document.createElement('span');
+          connector.className = 'product-card-connector';
+          connector.setAttribute('aria-hidden', 'true');
+          card.appendChild(connector);
+        }
+
+        productsGrid.appendChild(card);
+      });
+
+      if (activeCategoryInRow && activeCategoryInRow.variants) {
+        productsGrid.appendChild(buildMegaPanel(activeCategoryInRow, q));
+      }
+    }
+  }
+
+  lgMedia.addEventListener('change', renderProducts);
+  mdMedia.addEventListener('change', renderProducts);
+  renderProducts();
+
+  const searchInput = document.getElementById('product-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = getFilteredCategories();
+      if (q) {
+        const matchCat = filtered.find(
+          (cat) =>
+            cat.variants &&
+            cat.variants.length > 0 &&
+            cat.variants.some(
+              (v) =>
+                v.label.toLowerCase().includes(q) ||
+                v.enquiryName.toLowerCase().includes(q) ||
+                v.description.toLowerCase().includes(q)
+            )
+        );
+        expandedCategoryId = matchCat ? matchCat.id : null;
+      } else {
+        expandedCategoryId = null;
+      }
+      renderProducts();
+    });
+  }
+
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.getAttribute('data-filter') || 'all';
+      filterButtons.forEach((other) => {
+        const active = other === btn;
+        other.classList.toggle('is-active', active);
+        other.setAttribute('aria-pressed', String(active));
+      });
+      renderProducts();
+    });
+  });
+
+  const resetFiltersBtn = document.getElementById('reset-filters-btn');
+  if (resetFiltersBtn) {
+    resetFiltersBtn.addEventListener('click', () => {
+      searchQuery = '';
+      activeFilter = 'all';
+      expandedCategoryId = null;
+      if (searchInput) searchInput.value = '';
+      filterButtons.forEach((btn) => {
+        const isAll = btn.getAttribute('data-filter') === 'all';
+        btn.classList.toggle('is-active', isAll);
+        btn.setAttribute('aria-pressed', String(isAll));
+      });
+      renderProducts();
+    });
+  }
+
+  // Form Validation & Submission (Formspree / mailto fallback)
+  const quoteForm = document.getElementById('quote-form');
+  const formStatus = document.getElementById('form-status');
+
+  function setError(id, msg) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = msg || '';
+    el.hidden = !msg;
+  }
+
+  function showStatus(type, msg) {
+    if (!formStatus) return;
+    formStatus.textContent = msg;
+    formStatus.className = `form-status ${type === 'success' ? 'is-success' : type === 'error' ? 'is-error' : ''}`;
+    formStatus.hidden = !msg;
+  }
+
+  if (quoteForm) {
+    quoteForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const honeypot = document.getElementById('company_website');
+      if (honeypot && honeypot.value.trim() !== '') {
+        showStatus('error', 'Submission blocked. Please contact us via WhatsApp.');
+        return;
+      }
+
+      if (Date.now() - formLoadedAt < 2500) {
+        showStatus('error', 'Please review your details for a moment before submitting.');
+        return;
+      }
+
+      const nameVal = sanitizeInput(document.getElementById('quote-name').value, 100);
+      const phoneVal = sanitizeInput(document.getElementById('quote-phone').value, 30);
+      const emailVal = sanitizeInput(document.getElementById('quote-email').value, 120);
+      const productVal = sanitizeInput(document.getElementById('quote-product').value, 120);
+      const messageVal = sanitizeInput(document.getElementById('quote-message').value, 1500);
+
+      let hasError = false;
+      if (nameVal.length < 2) {
+        setError('error-name', 'Please enter your name (at least 2 characters).');
+        hasError = true;
+      } else {
+        setError('error-name', '');
+      }
+
+      if (!/^[+\d][\d\s\-()]{6,22}$/.test(phoneVal)) {
+        setError('error-phone', 'Please enter a valid contact phone number.');
+        hasError = true;
+      } else {
+        setError('error-phone', '');
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
+        setError('error-email', 'Please enter a valid email address.');
+        hasError = true;
+      } else {
+        setError('error-email', '');
+      }
+
+      if (!productVal) {
+        setError('error-product', 'Please select a product of interest.');
+        hasError = true;
+      } else {
+        setError('error-product', '');
+      }
+
+      if (messageVal.length < 10) {
+        setError('error-message', 'Please include brief details about your requirement (10+ characters).');
+        hasError = true;
+      } else {
+        setError('error-message', '');
+      }
+
+      if (hasError) {
+        showStatus('error', 'Please correct the highlighted fields above.');
+        return;
+      }
+
+      const endpoint = (BUSINESS_CONFIG.formEndpoint || '').trim();
+      const isConfigured = endpoint.startsWith('https://') && !endpoint.includes('[YOUR_');
+
+      if (isConfigured) {
+        showStatus('', 'Sending your enquiry...');
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              Accept: 'application/json',
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              name: nameVal,
+              phone: phoneVal,
+              email: emailVal,
+              product: productVal,
+              message: messageVal,
+            }),
+          });
+          if (!response.ok) throw new Error('Submission failed');
+          showStatus(
+            'success',
+            `Thank you, ${nameVal}. Your enquiry for ${productVal} has been sent.`
+          );
+          quoteForm.reset();
+        } catch {
+          showStatus(
+            'error',
+            'Could not reach the form service right now. Please try email or WhatsApp.'
+          );
+        }
+        return;
+      }
+
+      // Mailto fallback
+      const recipient = BUSINESS_CONFIG.email.includes('[YOUR')
+        ? ''
+        : encodeURIComponent(BUSINESS_CONFIG.email);
+      const subject = encodeURIComponent(`SANTEK Quote Request: ${productVal}`);
+      const body = encodeURIComponent(
+        `Name: ${nameVal}\nPhone: ${phoneVal}\nEmail: ${emailVal}\nProduct of Interest: ${productVal}\n\nMessage:\n${messageVal}`
+      );
+      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+      showStatus(
+        'success',
+        `Your email client has been prepared for ${productVal}. Replace [YOUR_FORMSPREE_ID] in script.js for direct form submission.`
+      );
+    });
+  }
+
+  // Accessible Privacy & Terms Modals
+  const legalModal = document.getElementById('legal-modal');
+  const legalTitle = document.getElementById('legal-modal-title');
+  const legalBody = document.getElementById('legal-modal-body');
+  const legalClose = document.getElementById('legal-modal-close');
+  const legalDone = document.getElementById('legal-modal-done');
+  let lastTriggerEl = null;
+
+  function openLegalModal(kind, triggerEl) {
+    if (!legalModal || !legalTitle || !legalBody) return;
+    lastTriggerEl = triggerEl;
+    legalBody.textContent = '';
+
+    const sections =
+      kind === 'privacy'
+        ? [
+            {
+              p: `This Privacy Policy outlines how ${BUSINESS_CONFIG.brandName} handles contact details submitted through our quote request form. Update this placeholder text to match your business policies.`,
+            },
+            {
+              h: '1. Information You Provide',
+              p: 'When you submit an enquiry, we receive your name, phone number, email address, selected product of interest, and message solely to respond to your quote or sizing question.',
+            },
+            {
+              h: '2. Browser Storage & Tracking',
+              p: 'This site does not store personal form data in browser cookies or local storage.',
+            },
+            {
+              h: '3. Privacy Requests',
+              p: `To update or remove a prior enquiry, please email ${BUSINESS_CONFIG.email}.`,
+            },
+          ]
+        : [
+            {
+              p: `These Terms of Use govern access to the ${BUSINESS_CONFIG.brandName} informational website and product enquiry service. Customize this placeholder text prior to launch.`,
+            },
+            {
+              h: '1. Product Information & Sizing',
+              p: `Descriptions provide general guidance across water filtration components. Final system sizing and pricing are confirmed in written quotations issued by ${BUSINESS_CONFIG.brandName}.`,
+            },
+            {
+              h: '2. Quotes & Availability',
+              p: 'Submitting a quote request does not create a binding contract. Lead times and delivery terms are confirmed separately per order.',
+            },
+          ];
+
+    legalTitle.textContent = kind === 'privacy' ? 'Privacy Policy' : 'Terms of Use';
+
+    sections.forEach((sec) => {
+      if (sec.h) {
+        const h3 = document.createElement('h3');
+        h3.textContent = sec.h;
+        legalBody.appendChild(h3);
+      }
+      const p = document.createElement('p');
+      p.textContent = sec.p;
+      legalBody.appendChild(p);
+    });
+
+    legalModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (legalClose) legalClose.focus();
+  }
+
+  function closeLegalModal() {
+    if (!legalModal) return;
+    legalModal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastTriggerEl) lastTriggerEl.focus();
+  }
+
+  document.querySelectorAll('.legal-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const kind = btn.getAttribute('data-legal') === 'terms' ? 'terms' : 'privacy';
+      openLegalModal(kind, btn);
+    });
+  });
+
+  if (legalClose) legalClose.addEventListener('click', closeLegalModal);
+  if (legalDone) legalDone.addEventListener('click', closeLegalModal);
+  if (legalModal) {
+    legalModal.addEventListener('click', (e) => {
+      if (e.target === legalModal) closeLegalModal();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !legalModal.hidden) closeLegalModal();
+    });
+  }
+});

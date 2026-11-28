@@ -1,0 +1,5 @@
+# Replace [YOUR WEBSITE URL] with your full live site URL (for example https://username.github.io/santek-website)
+User-agent: *
+Allow: /
+
+Sitemap: [YOUR WEBSITE URL]/sitemap.xml

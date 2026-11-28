@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #06111f;
+  --bg-secondary: #0a1a2d;
+  --bg-glass: rgba(10, 26, 45, 0.72);
+  --bg-glass-hover: rgba(14, 34, 58, 0.86);
+  --text-primary: #e8f1f8;
+  --text-muted: #b7c8d8;
+  --accent-cyan: #3cc8e8;
+  --accent-gold: #c9b37e;
+  --border-subtle: rgba(201, 179, 126, 0.22);
+  --border-cyan: rgba(60, 200, 232, 0.38);
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 3px;
+  }
+}
+
+/* Frosted glass card surface */
+.glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(10, 26, 45, 0.82) 0%,
+    rgba(6, 17, 31, 0.9) 100%
+  );
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  border-color: var(--border-cyan);
+  box-shadow: 0 14px 36px -12px rgba(60, 200, 232, 0.16);
+}
+
+/* Thin gold architectural hairline */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(201, 179, 126, 0.55) 50%,
+    transparent 100%
+  );
+}
+
+/* Subtle hero water ripple rings */
+@keyframes santek-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.88);
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.18;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes santek-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-18px);
+    opacity: 0.65;
+  }
+}
+
+.hero-ripple {
+  animation: santek-ripple 9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.hero-ripple-delayed {
+  animation: santek-ripple 9s cubic-bezier(0.16, 1, 0.3, 1) 4.5s infinite;
+}
+
+.hero-bubble {
+  animation: santek-float 7s ease-in-out infinite;
+}
+
+/* Scroll reveal helper */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 550ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth mega-panel vertical reveal */
+@keyframes santek-mega-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mega-panel-enter {
+  animation: santek-mega-enter 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Accessible skip link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  background: var(--accent-cyan);
+  color: #06111f;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 6px;
+  transition: top 150ms ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-ripple,
+  .hero-ripple-delayed,
+  .hero-bubble,
+  .mega-panel-enter {
+    animation: none !important;
+  }
+
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
