@@ -4,6 +4,7 @@ import {
   ChevronDown,
   ChevronRight,
   Clock,
+  ExternalLink,
   Mail,
   MapPin,
   Menu,
@@ -49,6 +50,7 @@ interface ResilientImageProps {
   visualType: ProductVisualType;
   label: string;
   compact?: boolean;
+  fit?: 'cover' | 'contain';
 }
 
 const ResilientProductImage: React.FC<ResilientImageProps> = ({
@@ -57,6 +59,7 @@ const ResilientProductImage: React.FC<ResilientImageProps> = ({
   visualType,
   label,
   compact = false,
+  fit = 'cover',
 }) => {
   const [failed, setFailed] = useState(false);
 
@@ -73,7 +76,7 @@ const ResilientProductImage: React.FC<ResilientImageProps> = ({
           loading="lazy"
           referrerPolicy="no-referrer"
           onError={() => setFailed(true)}
-          className="w-full h-full object-cover"
+          className={fit === 'contain' ? 'w-full h-full object-contain' : 'w-full h-full object-cover'}
         />
       ) : (
         <div className="flex flex-col items-center justify-center text-center p-3 w-full h-full bg-[radial-gradient(circle_at_50%_30%,rgba(60,200,232,0.12),transparent_70%)]">
@@ -118,7 +121,7 @@ const BrandLogo: React.FC<BrandLogoProps> = ({ size = 'header' }) => {
   return (
     <img
       src="assets/logo.png"
-      alt="SANTEK logo"
+      alt="santek logo"
       width={size === 'header' ? 140 : 160}
       height={size === 'header' ? 36 : 42}
       referrerPolicy="no-referrer"
@@ -446,7 +449,7 @@ export default function App() {
     const recipient = BUSINESS_CONFIG.email.includes('[YOUR')
       ? ''
       : encodeURIComponent(BUSINESS_CONFIG.email);
-    const subject = encodeURIComponent(`SANTEK Quote Request: ${payload.product}`);
+    const subject = encodeURIComponent(`santek Quote Request: ${payload.product}`);
     const body = encodeURIComponent(
       `Name: ${payload.name}\nPhone: ${payload.phone}\nEmail: ${payload.email}\nProduct of Interest: ${payload.product}\n\nMessage:\n${payload.message}`
     );
@@ -461,10 +464,10 @@ export default function App() {
   const whatsappDigits = BUSINESS_CONFIG.whatsappNumber.replace(/[^\d]/g, '');
   const whatsappUrl = whatsappDigits
     ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
-        'Hello SANTEK, I would like a quote for water treatment products.'
+        'Hello santek, I would like a quote for water treatment products.'
       )}`
     : `https://wa.me/${encodeURIComponent('[YOUR WHATSAPP NUMBER]')}?text=${encodeURIComponent(
-        'Hello SANTEK, I would like a quote for water treatment products.'
+        'Hello santek, I would like a quote for water treatment products.'
       )}`;
 
   return (
@@ -486,7 +489,7 @@ export default function App() {
           <a
             href="#home"
             className="inline-flex items-center shrink-0 focus-visible:rounded"
-            aria-label="SANTEK Home"
+            aria-label="santek Home"
           >
             <BrandLogo size="header" />
           </a>
@@ -597,8 +600,9 @@ export default function App() {
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
             <div className="max-w-3xl mx-auto text-center">
-              <p className="text-xs sm:text-sm tracking-[0.22em] uppercase text-[#C9B37E] font-medium mb-5">
-                SANTEK Water Treatment Systems &amp; Components
+              <p className="text-xs sm:text-sm tracking-[0.22em] text-[#C9B37E] font-medium mb-5">
+                <span className="lowercase">santek</span>{' '}
+                <span className="uppercase">Water Treatment Systems &amp; Components</span>
               </p>
 
               <h1 className="font-display text-4xl sm:text-6xl lg:text-[64px] font-semibold tracking-tight text-[#E8F1F8] leading-[1.12]">
@@ -664,13 +668,13 @@ export default function App() {
               {/* Editable Company Introduction */}
               <div className="lg:col-span-5">
                 <p className="text-xs tracking-[0.2em] uppercase text-[#C9B37E] font-medium mb-3">
-                  About SANTEK
+                  About <span className="lowercase">santek</span>
                 </p>
                 <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#E8F1F8] leading-tight">
                   Dependable water treatment supply for homes and industry
                 </h2>
                 <p className="mt-5 text-base text-[#B7C8D8] leading-relaxed">
-                  SANTEK supplies carefully selected water filter and water treatment components
+                  santek supplies carefully selected water filter and water treatment components
                   designed for residential households, commercial facilities, and industrial RO
                   plants. Whether you are building a multi-stage pre-treatment skid or replacing a
                   household cartridge, we focus on supplying the right part cleanly and promptly.
@@ -964,6 +968,7 @@ export default function App() {
                               alt={category.alt}
                               visualType={category.visualType}
                               label={category.title}
+                              fit={category.imageFit}
                             />
 
                             <div className="mt-4 flex items-baseline justify-between gap-3">
@@ -1079,6 +1084,7 @@ export default function App() {
                                       visualType={activeCategoryInRow.visualType}
                                       label={variant.label}
                                       compact
+                                      fit={variant.imageFit}
                                     />
                                     <h4 className="mt-3 text-sm font-semibold text-[#E8F1F8]">
                                       {variant.label}
@@ -1147,7 +1153,7 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <p className="text-xs tracking-[0.2em] uppercase text-[#C9B37E] font-medium mb-3">
-                Why Choose SANTEK
+                Why Choose <span className="lowercase">santek</span>
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#E8F1F8]">
                 Straightforward sourcing from component to system
@@ -1185,7 +1191,7 @@ export default function App() {
                 Request a quote
               </h2>
               <p className="mt-3 text-base text-[#B7C8D8]">
-                Select a product or describe your daily water volume, and SANTEK will reply with
+                Select a product or describe your daily water volume, and santek will reply with
                 pricing, availability, and sizing guidance.
               </p>
             </div>
@@ -1458,28 +1464,43 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Google Maps Embed Placeholder */}
+                {/* Google Maps Embed & Direct Location Link */}
                 <div className="glass-card rounded-xl p-5">
-                  <h3 className="text-sm font-semibold text-[#E8F1F8] mb-3">Location Map</h3>
+                  <div className="flex items-center justify-between gap-3 mb-3">
+                    <h3 className="text-sm font-semibold text-[#E8F1F8]">Location Map</h3>
+                    <a
+                      href={BUSINESS_CONFIG.locationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#3CC8E8] hover:text-[#E8F1F8] transition-colors whitespace-nowrap"
+                    >
+                      <span>Open in Google Maps</span>
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
                   {BUSINESS_CONFIG.mapEmbedUrl ? (
                     <iframe
-                      title="SANTEK Location Map"
+                      title="santek Location Map"
                       src={BUSINESS_CONFIG.mapEmbedUrl}
                       loading="lazy"
                       referrerPolicy="no-referrer-when-downgrade"
                       className="w-full h-56 rounded-lg border border-[#C9B37E]/25"
                     />
                   ) : (
-                    <div className="w-full h-56 rounded-lg bg-[#06111F] border border-dashed border-[#C9B37E]/35 flex flex-col items-center justify-center text-center p-5">
+                    <a
+                      href={BUSINESS_CONFIG.locationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full h-56 rounded-lg bg-[#06111F] border border-dashed border-[#C9B37E]/35 flex flex-col items-center justify-center text-center p-5 hover:border-[#3CC8E8] transition-colors"
+                    >
                       <MapPin className="w-8 h-8 text-[#3CC8E8] mb-2" aria-hidden="true" />
                       <p className="text-sm font-medium text-[#E8F1F8]">
-                        Google Maps Embed Placeholder
+                        View Location on Google Maps
                       </p>
                       <p className="mt-1 text-xs text-[#B7C8D8] max-w-xs">
-                        Add your Google Maps embed URL in BUSINESS_CONFIG.mapEmbedUrl to display an
-                        interactive map here.
+                        {BUSINESS_CONFIG.address}
                       </p>
-                    </div>
+                    </a>
                   )}
                 </div>
               </div>
@@ -1493,7 +1514,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-4">
-              <a href="#home" aria-label="SANTEK Home" className="inline-block">
+              <a href="#home" aria-label="santek Home" className="inline-block">
                 <BrandLogo size="footer" />
               </a>
               <p className="mt-4 text-sm text-[#B7C8D8] leading-relaxed max-w-sm">
@@ -1571,7 +1592,7 @@ export default function App() {
           </div>
 
           <div className="mt-12 pt-6 border-t border-[#C9B37E]/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#B7C8D8]">
-            <p>&copy; {new Date().getFullYear()} SANTEK. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} santek. All rights reserved.</p>
             <div className="flex items-center gap-6">
               <button
                 type="button"
