@@ -29,6 +29,7 @@ import {
 } from './data/santekData';
 import { ProductIcon } from './components/ProductIcon';
 import { LegalModal } from './components/LegalModal';
+import { IronMediaSection } from './components/IronMediaSection';
 
 interface NavItem {
   id: string;
@@ -37,6 +38,7 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Home' },
+  { id: 'iron-media', label: 'Iron Media' },
   { id: 'about', label: 'About' },
   { id: 'water-filtration', label: 'Water Filtration' },
   { id: 'products', label: 'Products' },
@@ -51,6 +53,8 @@ interface ResilientImageProps {
   label: string;
   compact?: boolean;
   fit?: 'cover' | 'contain';
+  position?: 'center' | 'bottom';
+  bleed?: boolean;
 }
 
 const ResilientProductImage: React.FC<ResilientImageProps> = ({
@@ -60,24 +64,46 @@ const ResilientProductImage: React.FC<ResilientImageProps> = ({
   label,
   compact = false,
   fit = 'cover',
+  position = 'center',
+  bleed = false,
 }) => {
   const [failed, setFailed] = useState(false);
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-lg bg-[#06111F] border border-[#C9B37E]/20 flex items-center justify-center ${
-        compact ? 'aspect-[4/3]' : 'aspect-[16/10]'
+      className={`relative w-full aspect-[4/3] overflow-hidden bg-[#06111F] flex items-center justify-center ${
+        compact
+          ? 'rounded-lg border border-[#C9B37E]/20'
+          : 'rounded-[12px] border border-[rgba(201,179,126,0.3)]'
       }`}
     >
       {!failed ? (
-        <img
-          src={src}
-          alt={alt}
-          loading="lazy"
-          referrerPolicy="no-referrer"
-          onError={() => setFailed(true)}
-          className={fit === 'contain' ? 'w-full h-full object-contain' : 'w-full h-full object-cover'}
-        />
+        <>
+          <img
+            src={src}
+            alt={alt}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            onError={() => setFailed(true)}
+            className={`w-full h-full transition-transform duration-500 ${
+              fit === 'contain' ? 'object-contain' : 'object-cover'
+            } ${
+              position === 'bottom' ? 'object-bottom origin-bottom' : 'object-center'
+            } ${
+              !compact
+                ? bleed
+                  ? 'scale-[1.03] group-hover:scale-105 hover:scale-105'
+                  : 'group-hover:scale-105 hover:scale-105'
+                : ''
+            }`}
+          />
+          {!compact && (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-[12px] shadow-[inset_0_0_22px_#0A1A2D]"
+            />
+          )}
+        </>
       ) : (
         <div className="flex flex-col items-center justify-center text-center p-3 w-full h-full bg-[radial-gradient(circle_at_50%_30%,rgba(60,200,232,0.12),transparent_70%)]">
           <ProductIcon
@@ -659,6 +685,12 @@ export default function App() {
           </div>
         </section>
 
+        {/* B2) IRON REMOVAL MEDIA SHOWCASE */}
+        <IronMediaSection
+          onRequestQuote={() => handleEnquire('Iron Removal Media')}
+          whatsappUrl={whatsappUrl}
+        />
+
         <div className="gold-divider max-w-7xl mx-auto" />
 
         {/* C) ABOUT SANTEK */}
@@ -957,7 +989,7 @@ export default function App() {
                         return (
                           <article
                             key={category.id}
-                            className={`glass-card rounded-xl p-5 flex flex-col h-full relative transition-all duration-200 ${
+                            className={`group glass-card rounded-xl p-5 flex flex-col h-full relative transition-all duration-200 hover:shadow-[0_0_24px_rgba(60,200,232,0.25)] ${
                               isExpanded
                                 ? '!border-[#22d3ee] !bg-[#0A1A2D] shadow-[0_0_28px_-6px_rgba(34,211,238,0.28)]'
                                 : ''
@@ -969,6 +1001,8 @@ export default function App() {
                               visualType={category.visualType}
                               label={category.title}
                               fit={category.imageFit}
+                              position={category.imagePosition}
+                              bleed={category.imageBleed}
                             />
 
                             <div className="mt-4 flex items-baseline justify-between gap-3">

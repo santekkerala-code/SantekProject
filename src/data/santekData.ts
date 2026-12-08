@@ -37,8 +37,7 @@ export type FilterGroup =
   | 'all'
   | 'vessels-valves'
   | 'membranes-pumps'
-  | 'media-cartridges'
-  | 'purifiers-electrical';
+  | 'media-cartridges';
 
 export type ProductVisualType =
   | 'frp'
@@ -71,6 +70,8 @@ export interface ProductCategory {
   visualType: ProductVisualType;
   image: string;
   imageFit?: 'cover' | 'contain';
+  imagePosition?: 'center' | 'bottom';
+  imageBleed?: boolean;
   alt: string;
   shortDescription: string;
   enquiryName?: string;
@@ -82,7 +83,6 @@ export const FILTER_CHIPS: { id: FilterGroup; label: string }[] = [
   { id: 'vessels-valves', label: 'Vessels & Valves' },
   { id: 'membranes-pumps', label: 'Membranes & Pumps' },
   { id: 'media-cartridges', label: 'Media & Cartridges' },
-  { id: 'purifiers-electrical', label: 'Purifiers & Electrical' },
 ];
 
 export const PRODUCT_CATALOG: ProductCategory[] = [
@@ -91,8 +91,11 @@ export const PRODUCT_CATALOG: ProductCategory[] = [
     title: 'IRON REMOVAL MEDIA',
     filterGroup: 'media-cartridges',
     visualType: 'iron',
-    image: 'assets/products/iron-removal-media.jpg',
-    alt: 'santek iron removal media for borewell and groundwater treatment',
+    image: 'assets/aistudio/iron_removal_fc1f150d.png',
+    imageFit: 'cover',
+    imagePosition: 'bottom',
+    imageBleed: true,
+    alt: 'santek premium iron removal media 25 kg bag and granules',
     shortDescription:
       'Specialized catalytic filtration media formulated to oxidize and trap dissolved iron from borewell and raw water.',
     enquiryName: 'Iron Removal Media',
@@ -235,8 +238,11 @@ export const PRODUCT_CATALOG: ProductCategory[] = [
     title: 'CARBON 1050 IV',
     filterGroup: 'media-cartridges',
     visualType: 'carbon',
-    image: 'assets/products/carbon-1050-iv.jpg',
-    alt: 'santek Carbon 1050 IV activated carbon filtration media',
+    image: 'assets/aistudio/carbon_739e2b26.png',
+    imageFit: 'cover',
+    imagePosition: 'bottom',
+    imageBleed: true,
+    alt: 'santek coconut shell activated carbon 1050 IV 25 kg bag and granules',
     shortDescription:
       'High-activity 1050 IV activated carbon media for reducing chlorine, organic compounds, odor, and off-taste.',
     enquiryName: 'Carbon 1050 IV',
@@ -258,8 +264,11 @@ export const PRODUCT_CATALOG: ProductCategory[] = [
     title: 'MNO2',
     filterGroup: 'media-cartridges',
     visualType: 'mno2',
-    image: 'assets/products/mno2.jpg',
-    alt: 'santek MnO2 manganese dioxide water treatment media',
+    image: 'assets/aistudio/mno2_09a5dfb1.png',
+    imageFit: 'cover',
+    imagePosition: 'bottom',
+    imageBleed: true,
+    alt: 'santek manganese dioxide MnO2 25 kg bag and granules',
     shortDescription:
       'Manganese dioxide (MnO2) granular media used in pressure vessels for targeted iron, manganese, and hydrogen sulfide reduction.',
     enquiryName: 'MnO2 (Manganese Dioxide Media)',
@@ -292,7 +301,8 @@ export const PRODUCT_CATALOG: ProductCategory[] = [
         label: '80 GPD',
         enquiryName: 'Membrane 80 GPD',
         description: '80 GPD reverse osmosis membrane element suited for daily household drinking water systems.',
-        image: 'assets/products/membrane-80-gpd.jpg',
+        image: 'assets/aistudio/membrane_small_6f7a54d2.png',
+        imageFit: 'contain',
         alt: 'santek 80 GPD RO Membrane element',
       },
       {
@@ -300,7 +310,8 @@ export const PRODUCT_CATALOG: ProductCategory[] = [
         label: '100 GPD',
         enquiryName: 'Membrane 100 GPD',
         description: '100 GPD reverse osmosis membrane delivering higher daily output for busy homes and offices.',
-        image: 'assets/products/membrane-100-gpd.jpg',
+        image: 'assets/aistudio/membrane_small_6f7a54d2.png',
+        imageFit: 'contain',
         alt: 'santek 100 GPD RO Membrane element',
       },
       {
@@ -308,7 +319,8 @@ export const PRODUCT_CATALOG: ProductCategory[] = [
         label: '4040',
         enquiryName: 'Membrane 4040',
         description: 'Commercial 4" x 40" RO membrane element built for light-industrial and institutional RO plants.',
-        image: 'assets/products/membrane-4040.jpg',
+        image: 'assets/aistudio/membrane_small_6f7a54d2.png',
+        imageFit: 'contain',
         alt: 'santek 4040 commercial RO Membrane element',
       },
       {
@@ -316,82 +328,11 @@ export const PRODUCT_CATALOG: ProductCategory[] = [
         label: '8040',
         enquiryName: 'Membrane 8040',
         description: 'High-capacity 8" x 40" industrial RO membrane element engineered for large-scale water plants.',
-        image: 'assets/products/membrane-8040.jpg',
+        image: 'assets/aistudio/membrane_small_6f7a54d2.png',
+        imageFit: 'contain',
         alt: 'santek 8040 industrial RO Membrane element',
       },
     ],
-  },
-  {
-    id: 'smps',
-    title: 'SMPS',
-    filterGroup: 'purifiers-electrical',
-    visualType: 'smps',
-    image: 'assets/products/smps.jpg',
-    alt: 'santek SMPS power supply adapters for RO water purifiers',
-    shortDescription:
-      'Reliable switched-mode power supplies built to run RO booster pumps and solenoid valves steadily.',
-    variants: [
-      {
-        id: 'smps-plug-in',
-        label: 'PLUG IN TYPE',
-        enquiryName: 'SMPS Plug In Type',
-        description: 'Compact plug-in SMPS power unit for neat wall-socket installation on RO purifiers.',
-        image: 'assets/products/smps-plug-in.jpg',
-        alt: 'santek Plug In Type SMPS power supply',
-      },
-      {
-        id: 'smps-type-g',
-        label: 'TYPE G CHARGER',
-        enquiryName: 'SMPS Type G Charger',
-        description: 'Type G plug SMPS charger unit designed for regions using standard Type G wall outlets.',
-        image: 'assets/products/smps-type-g.jpg',
-        alt: 'santek Type G Charger SMPS adapter',
-      },
-    ],
-  },
-  {
-    id: 'sediment',
-    title: 'SEDIMENT',
-    filterGroup: 'media-cartridges',
-    visualType: 'sediment',
-    image: 'assets/products/sediment.jpg',
-    alt: 'santek sediment filter cartridge for suspended particle removal',
-    shortDescription:
-      'Pre-filtration sediment cartridge that captures sand, silt, rust, and fine suspended debris to protect downstream stages.',
-    enquiryName: 'Sediment Filter',
-  },
-  {
-    id: 'mineral-cartridge',
-    title: 'MINERAL CARTRIDGE',
-    filterGroup: 'media-cartridges',
-    visualType: 'mineral',
-    image: 'assets/products/mineral-cartridge.jpg',
-    alt: 'santek mineral cartridge for post-RO drinking water balance',
-    shortDescription:
-      'Post-purification mineral cartridge designed to replenish essential minerals and enhance purified water taste.',
-    enquiryName: 'Mineral Cartridge',
-  },
-  {
-    id: 'solenoid-valve',
-    title: 'SOLENOID VALVE',
-    filterGroup: 'purifiers-electrical',
-    visualType: 'solenoid',
-    image: 'assets/products/solenoid-valve.jpg',
-    alt: 'santek solenoid valve for automated water purifier flow control',
-    shortDescription:
-      'Electrically actuated shut-off valve that controls inlet water flow reliably during purifier operation and standby.',
-    enquiryName: 'Solenoid Valve',
-  },
-  {
-    id: 'purifier',
-    title: 'PURIFIER',
-    filterGroup: 'purifiers-electrical',
-    visualType: 'purifier',
-    image: 'assets/products/purifier.jpg',
-    alt: 'santek complete water purifier unit for homes and offices',
-    shortDescription:
-      'Complete multi-stage drinking water purifier unit built for convenient point-of-use installation in homes and offices.',
-    enquiryName: 'Water Purifier',
   },
 ];
 
