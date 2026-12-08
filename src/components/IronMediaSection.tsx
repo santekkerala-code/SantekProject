@@ -373,7 +373,7 @@ export const IronMediaSection: React.FC<IronMediaSectionProps> = ({
             <div className="w-full max-w-4xl rounded-xl bg-[#0A1A2D]/85 border border-[#C9B37E]/25 px-5 py-3 text-center">
               <p className="text-xs sm:text-sm text-[#B7C8D8] leading-relaxed">
                 <span className="text-[#C9B37E] font-semibold">Applications:</span>{' '}
-                Potable Water Treatment | Pre-treatment for RO &amp; Ion Exchange Plants |
+                Portable Water Treatment | Pre-treatment for RO &amp; Ion Exchange Plants |
                 Wastewater Iron Removal
               </p>
             </div>
