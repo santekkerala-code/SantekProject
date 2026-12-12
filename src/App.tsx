@@ -1126,6 +1126,19 @@ export default function App() {
                                     <p className="mt-1.5 text-xs text-[#B7C8D8] leading-relaxed">
                                       {variant.description}
                                     </p>
+                                    {variant.specs && variant.specs.length > 0 && (
+                                      <ul className="mt-2.5 space-y-1.5 text-[11px] text-[#B7C8D8] leading-snug">
+                                        {variant.specs.map((point) => (
+                                          <li key={point} className="flex items-start gap-2">
+                                            <span
+                                              aria-hidden="true"
+                                              className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#3CC8E8] shrink-0"
+                                            />
+                                            <span>{point}</span>
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    )}
                                   </div>
 
                                   <button

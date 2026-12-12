@@ -61,6 +61,7 @@ export interface ProductVariant {
   image: string;
   imageFit?: 'cover' | 'contain';
   alt: string;
+  specs?: string[];
 }
 
 export interface ProductCategory {
@@ -359,6 +360,11 @@ export const PRODUCT_CATALOG: ProductCategory[] = [
         image: 'assets/aistudio/membrane_small_6f7a54d2.png',
         imageFit: 'contain',
         alt: 'santek 80 GPD RO Membrane element',
+        specs: [
+          'Fits standard 1812 residential membrane housings',
+          'High dissolved-salt & TDS rejection for crisp taste',
+          'Low feed-pressure operation for domestic booster pumps',
+        ],
       },
       {
         id: 'membrane-100-gpd',
@@ -368,24 +374,53 @@ export const PRODUCT_CATALOG: ProductCategory[] = [
         image: 'assets/aistudio/membrane_small_6f7a54d2.png',
         imageFit: 'contain',
         alt: 'santek 100 GPD RO Membrane element',
+        specs: [
+          'Faster tank recovery for high-demand households',
+          'Reliable reduction of hardness, salts, and impurities',
+          'Compatible with standard 100 GPD RO purifiers',
+        ],
+      },
+      {
+        id: 'membrane-4021',
+        label: '4021',
+        enquiryName: 'Membrane 4021',
+        description: 'Compact 4" x 21" Ultra Low Pressure (ULP) RO membrane element built for space-saving commercial purifiers.',
+        image: 'assets/aistudio/4021_781a690f.png',
+        imageFit: 'contain',
+        alt: 'santek ULP 4021 commercial RO Membrane element',
+        specs: [
+          'Model: SANTEK-4021-ULP | Ultra Low Pressure operation',
+          'Compact 4" x 21" FRP-wrapped commercial element',
+          'Ideal for cafés, clinics, offices, and compact RO skids',
+        ],
       },
       {
         id: 'membrane-4040',
         label: '4040',
         enquiryName: 'Membrane 4040',
-        description: 'Commercial 4" x 40" RO membrane element built for light-industrial and institutional RO plants.',
-        image: 'assets/aistudio/membrane_small_6f7a54d2.png',
+        description: 'Commercial 4" x 40" Ultra Low Pressure (ULP) RO membrane element built for light-industrial and institutional RO plants.',
+        image: 'assets/aistudio/4040_41e1bb83.png',
         imageFit: 'contain',
-        alt: 'santek 4040 commercial RO Membrane element',
+        alt: 'santek ULP 4040 commercial RO Membrane element',
+        specs: [
+          'Model: SANTEK-4040-ULP | Energy-saving low-pressure flow',
+          '4" x 40" FRP outer wrap for durable plant service',
+          'Built for schools, hotels, apartments, and commercial plants',
+        ],
       },
       {
         id: 'membrane-8040',
         label: '8040',
         enquiryName: 'Membrane 8040',
-        description: 'High-capacity 8" x 40" industrial RO membrane element engineered for large-scale water plants.',
-        image: 'assets/aistudio/membrane_small_6f7a54d2.png',
+        description: 'High-capacity 8" x 40" Ultra Low Pressure (ULP) industrial RO membrane element engineered for large-scale water plants.',
+        image: 'assets/aistudio/8040_a302f70e.png',
         imageFit: 'contain',
-        alt: 'santek 8040 industrial RO Membrane element',
+        alt: 'santek ULP 8040 industrial RO Membrane element',
+        specs: [
+          'Model: SANTEK-8040-ULP | Ultra Low Pressure high output',
+          '8" x 40" heavy-duty industrial FRP-wrapped element',
+          'Suited for factories, bottling lines, and large RO skids',
+        ],
       },
     ],
   },

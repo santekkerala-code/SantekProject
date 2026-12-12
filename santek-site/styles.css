@@ -1124,6 +1124,34 @@ textarea {
   color: var(--text-muted);
 }
 
+.variant-specs {
+  margin-top: 10px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.variant-specs li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.variant-specs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.48em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-cyan);
+}
+
 .variant-enquire-btn {
   margin-top: 14px;
   width: 100%;
