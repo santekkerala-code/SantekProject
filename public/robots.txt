@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: [YOUR WEBSITE URL]/sitemap.xml
+Sitemap: https://santekkerala.in/sitemap.xml

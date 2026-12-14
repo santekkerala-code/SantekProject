@@ -223,7 +223,7 @@ export const IronMediaSection: React.FC<IronMediaSectionProps> = ({
               Premium Iron Removal Media
             </h2>
             <p className="mt-2 text-xs sm:text-sm tracking-[0.06em] text-[#C9B37E] font-medium">
-              Catalytic media | Silica sand coated with manganese dioxide
+              Catalytic media for water iron content removal | Silica sand coated with manganese dioxide
             </p>
           </div>
 
@@ -245,7 +245,7 @@ export const IronMediaSection: React.FC<IronMediaSectionProps> = ({
               {!bagFailed ? (
                 <img
                   src="assets/iron-bag.webp"
-                  alt="santek Premium Iron Removal Media 25 kg bag"
+                  alt="SANTEK Kerala Premium Iron Removal Media 25 kg bag for water iron removal in Kerala"
                   referrerPolicy="no-referrer"
                   onError={() => setBagFailed(true)}
                   className="relative z-10 h-56 sm:h-64 md:h-[38svh] lg:h-[42svh] max-h-[380px] w-auto object-contain drop-shadow-[0_24px_38px_rgba(0,0,0,0.65)]"
@@ -373,8 +373,8 @@ export const IronMediaSection: React.FC<IronMediaSectionProps> = ({
             <div className="w-full max-w-4xl rounded-xl bg-[#0A1A2D]/85 border border-[#C9B37E]/25 px-5 py-3 text-center">
               <p className="text-xs sm:text-sm text-[#B7C8D8] leading-relaxed">
                 <span className="text-[#C9B37E] font-semibold">Applications:</span>{' '}
-                Portable Water Treatment | Pre-treatment for RO &amp; Ion Exchange Plants |
-                Wastewater Iron Removal
+                Portable Water Treatment | Iron Removal for Water Kerala | Pre-treatment for
+                Commercial &amp; Industrial RO Plants
               </p>
             </div>
 

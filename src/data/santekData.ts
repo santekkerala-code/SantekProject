@@ -25,7 +25,7 @@ export const BUSINESS_CONFIG: BusinessConfig = {
   email: 'santekkerala@gmail.com',
   address: 'UNITECH WATER TREATMENT TECHNOLOGY, KARUNAGAPPALLY',
   whatsappNumber: '+91 8111902730',
-  websiteUrl: '[YOUR WEBSITE URL]',
+  websiteUrl: 'https://santekkerala.in',
   workingHours: 'Mon-Sat 9:00 AM - 6:00 PM',
   locationUrl: 'https://maps.app.goo.gl/E7FBazPSLMcEKxsS6',
   mapEmbedUrl:
@@ -96,9 +96,9 @@ export const PRODUCT_CATALOG: ProductCategory[] = [
     imageFit: 'cover',
     imagePosition: 'bottom',
     imageBleed: true,
-    alt: 'santek premium iron removal media 25 kg bag and granules',
+    alt: 'SANTEK Kerala iron removal media 25 kg bag for water iron content removal',
     shortDescription:
-      'Specialized catalytic filtration media formulated to oxidize and trap dissolved iron from borewell and raw water.',
+      'Specialized catalytic filtration media for water iron content removal in Kerala borewell and open-well water.',
     enquiryName: 'Iron Removal Media',
   },
   {
@@ -108,9 +108,9 @@ export const PRODUCT_CATALOG: ProductCategory[] = [
     visualType: 'frp',
     image: 'assets/aistudio/VESSELS_IMG_c10d5d50.png',
     imageFit: 'contain',
-    alt: 'santek FRP pressure vessel range for water filtration systems',
+    alt: 'Best FRP pressure vessels in Kerala sizes 844 to 4872 by SANTEK',
     shortDescription:
-      'Corrosion-resistant fiberglass pressure tanks built for residential, commercial, and industrial filtration media beds.',
+      'Best FRP vessels in Kerala (sizes 844 to 4872)—corrosion-resistant fiberglass pressure tanks built for hard water, sediment filtration, commercial RO plants, and industrial RO skids.',
     variants: [
       {
         id: 'frp-844',
@@ -238,9 +238,9 @@ export const PRODUCT_CATALOG: ProductCategory[] = [
     visualType: 'valve',
     image: 'assets/aistudio/mpvs_photo_e8b1770a.png',
     imageFit: 'contain',
-    alt: 'santek multiport control valves for filter and softener vessels',
+    alt: 'SANTEK multiport valves MPV 25 NB and 40 NB for FRP filter and softener vessels in Kerala',
     shortDescription:
-      'Precision manual multiport valves for smooth service, backwash, rinse, and regeneration cycles.',
+      'Precision manual multiport valves (MPV 25 NB & 40 NB) for smooth service, backwash, rinse, and regeneration cycles.',
     variants: [
       {
         id: 'mpv-25nb',
@@ -298,9 +298,9 @@ export const PRODUCT_CATALOG: ProductCategory[] = [
     imageFit: 'cover',
     imagePosition: 'bottom',
     imageBleed: true,
-    alt: 'santek coconut shell activated carbon 1050 IV 25 kg bag and granules',
+    alt: 'SANTEK coconut shell activated carbon 1050 IV 25 kg bag for water filtration Kerala',
     shortDescription:
-      'High-activity 1050 IV activated carbon media for reducing chlorine, organic compounds, odor, and off-taste.',
+      'High-activity 1050 IV coconut shell activated carbon media for chlorine, odor, color, and organic removal in home and commercial RO pre-treatment.',
     enquiryName: 'Carbon 1050 IV',
   },
   {
@@ -310,9 +310,9 @@ export const PRODUCT_CATALOG: ProductCategory[] = [
     visualType: 'pump',
     image: 'assets/aistudio/dosing_pump_372498c4.png',
     imageFit: 'contain',
-    alt: 'santek chemical dosing pump for water treatment plants',
+    alt: 'SANTEK chemical dosing pump for industrial RO plants and commercial water treatment in Kerala',
     shortDescription:
-      'Precision chemical dosing pump built for controlled antiscalant, chlorine, and pH treatment injection in water systems.',
+      'Precision chemical dosing pump for controlled antiscalant, chlorine, and pH treatment in commercial RO plants and industrial RO systems.',
     enquiryName: 'Dosing Pump',
   },
   {
@@ -324,9 +324,9 @@ export const PRODUCT_CATALOG: ProductCategory[] = [
     imageFit: 'cover',
     imagePosition: 'bottom',
     imageBleed: true,
-    alt: 'santek manganese dioxide MnO2 25 kg bag and granules',
+    alt: 'SANTEK manganese dioxide MnO2 iron removal media 25 kg bag in Kerala',
     shortDescription:
-      'Manganese dioxide (MnO2) granular media used in pressure vessels for targeted iron, manganese, and hydrogen sulfide reduction.',
+      'Manganese dioxide (MnO2) granular media used in FRP vessels for targeted water iron content removal, manganese, and hydrogen sulfide reduction.',
     enquiryName: 'MnO2 (Manganese Dioxide Media)',
   },
   {
@@ -336,9 +336,9 @@ export const PRODUCT_CATALOG: ProductCategory[] = [
     visualType: 'pump',
     image: 'assets/aistudio/booster_pump_dc958003.png',
     imageFit: 'contain',
-    alt: 'santek 100 GPD RO booster pump for membrane feed pressure',
+    alt: 'SANTEK 100 GPD RO booster pump and RO parts in Kerala',
     shortDescription:
-      'Quiet diaphragm booster pump providing steady operating pressure for 100 GPD RO membrane purification.',
+      'Quiet diaphragm RO booster pump and replacement RO parts delivering steady feed pressure for 80 GPD and 100 GPD RO membranes.',
     enquiryName: 'Booster Pump 100 GPD',
   },
   {
@@ -348,9 +348,9 @@ export const PRODUCT_CATALOG: ProductCategory[] = [
     visualType: 'membrane',
     image: 'assets/aistudio/membrane_small_6f7a54d2.png',
     imageFit: 'contain',
-    alt: 'santek reverse osmosis membranes for domestic and industrial water purification',
+    alt: 'SANTEK RO membranes 80 GPD, 100 GPD, 4021, 4040, and 8040 for commercial and industrial RO plants',
     shortDescription:
-      'High-rejection RO membrane elements for domestic purifiers as well as commercial and industrial RO plants.',
+      'High-rejection RO membranes (80 GPD, 100 GPD, 4021, 4040, 8040) for residential purifiers, commercial RO plants, and industrial RO skids.',
     variants: [
       {
         id: 'membrane-80-gpd',
@@ -431,70 +431,70 @@ export const FILTRATION_STEPS = [
     step: '01',
     title: 'Sediment Filtration',
     description:
-      'Removes visible sand, mud, rust, and suspended grit first so valves, media beds, and membranes stay clear.',
+      'Removes visible sand, mud, rust, and suspended grit first for reliable hard water and sediment filtration ahead of valves and membranes.',
   },
   {
     step: '02',
     title: 'Carbon Filtration',
     description:
-      'Activated carbon adsorbs chlorine, unpleasant odors, color, and dissolved organic impurities from feed water.',
+      '1050 IV activated carbon adsorbs chlorine, unpleasant odors, color, and dissolved organic impurities from feed water.',
   },
   {
     step: '03',
     title: 'Softening / Iron Removal',
     description:
-      'Vessel-based media reduces hardness scale or oxidizes iron and manganese to protect plumbing and appliances.',
+      'FRP vessel media reduces hard water scale or delivers targeted water iron content removal for borewells across Kerala.',
   },
   {
     step: '04',
     title: 'RO Membrane Purification',
     description:
-      'Pressurized semi-permeable membranes separate dissolved salts and microscopic contaminants for pure output.',
+      'Pressurized RO membranes (80 GPD, 4021, 4040, 8040) separate dissolved salts and impurities for home, commercial RO plants, and industrial RO.',
   },
   {
     step: '05',
     title: 'Mineral Addition',
     description:
-      'Final polishing cartridges balance pH and restore desirable trace minerals for crisp, refreshing drinking water.',
+      'Final polishing cartridges balance pH and restore desirable trace minerals for crisp, safe drinking water.',
   },
 ];
 
 export const FAQ_ITEMS = [
   {
     id: 'faq-frp',
-    question: 'What does an FRP vessel do?',
+    question: 'What does an FRP vessel do and what sizes are available?',
     answer:
-      'An FRP (Fiberglass Reinforced Plastic) vessel is a durable, non-corrosive pressure tank that holds treatment media such as sand, activated carbon, softener resin, or iron removal media while raw water passes through under system pressure.',
+      'An FRP (Fiberglass Reinforced Plastic) vessel is a corrosion-resistant pressure tank that holds filtration media such as sand, activated carbon, softener resin, or iron removal media. SANTEK Kerala stocks sizes 844 through 4872 for homes and industrial plants.',
   },
   {
     id: 'faq-softener-ro',
     question: 'What is the difference between a softener and an RO membrane?',
     answer:
-      'A softener exchanges calcium and magnesium ions inside a resin vessel to prevent scale across whole-building piping, whereas an RO membrane filters out dissolved solids (TDS) and fine impurities to produce purified drinking or process water.',
+      'A water softener uses resin inside an FRP vessel to prevent hard water scale across piping, while an RO membrane (80 GPD, 4021, 4040, or 8040) uses pressure to filter dissolved salts (TDS) for pure drinking water, commercial RO plants, and industrial RO systems.',
   },
   {
     id: 'faq-gpd',
     question: 'What does GPD mean?',
     answer:
-      'GPD stands for Gallons Per Day. It describes the nominal daily water output rating of an RO membrane or matching booster pump under standard pressure and water conditions.',
+      'GPD stands for Gallons Per Day. It indicates the rated daily water purification capacity of an RO membrane (such as 80 GPD or 100 GPD) or matching booster pump.',
   },
   {
     id: 'faq-sediment',
-    question: 'Why do I need a sediment filter?',
+    question: 'Why do I need hard water and sediment filtration?',
     answer:
-      'Sediment filtration acts as the first line of defense, trapping suspended dirt, silt, and rust flakes before they foul carbon pores, jam valve seals, or shorten the life of an RO membrane.',
+      'Pre-filtration captures sand, silt, rust, and excess hardness before water reaches multiport valves (MPV 25 NB & 40 NB) or RO membranes, helping extend equipment life.',
   },
   {
     id: 'faq-iron',
-    question: 'What is iron removal media?',
+    question: 'How does iron removal media work for high iron water in Kerala?',
     answer:
-      'Iron removal media—including manganese dioxide (MnO2) granular media—helps convert dissolved iron and manganese into filterable particles inside an FRP vessel so they can be backwashed away cleanly.',
+      'Iron removal media, including manganese dioxide (MnO2) media, oxidizes dissolved iron and manganese into filterable particles inside an FRP vessel so they flush away cleanly during multiport valve backwash cycles.',
   },
   {
     id: 'faq-size',
-    question: 'How do I choose the right size?',
+    question: 'How do I choose the right vessel, MPV, or RO size?',
     answer:
-      'Sizing depends on your daily water usage, peak flow rate, incoming water quality, and available space. Send us your requirements through the quote form below and our team will recommend matching vessel, valve, or membrane models.',
+      'Sizing depends on raw water iron content, TDS, peak flow rate, and daily usage. Share your flow needs with SANTEK Kerala via our quote form for help choosing FRP vessels (844–4872), multiport valves, or RO parts.',
   },
 ];
 
@@ -502,25 +502,25 @@ export const APPLICATIONS = [
   {
     title: 'Homes',
     description:
-      'Clean drinking water purifiers, whole-house sediment protection, and compact vessels that guard taps, appliances, and family health.',
+      'Complete water purification in Kerala—whole-house hard water and sediment filtration, iron removal vessels, and 80–100 GPD RO parts.',
     scope: 'Point-of-Use & Whole Home',
   },
   {
     title: 'Commercial Buildings',
     description:
-      'Dependable softening, iron control, and multi-stage filtration tailored for offices, hotels, clinics, schools, and apartment blocks.',
-    scope: 'Hospitality & Multi-Unit',
+      'Dependable softening, water iron content removal, and commercial RO plants tailored for offices, hotels, clinics, schools, and apartments.',
+    scope: 'Commercial RO & Multi-Unit',
   },
   {
     title: 'Industries',
     description:
-      'High-flow FRP vessels, 40 NB multiport valves, and specialized media engineered for boiler feed, cooling lines, and process water.',
-    scope: 'Process & Utility Water',
+      'High-capacity FRP vessels (up to 4872), 40 NB multiport valves (MPV), and industrial RO pre-treatment for boiler feed and process water.',
+    scope: 'Industrial RO & Utility Water',
   },
   {
     title: 'RO Plants',
     description:
-      'Matched pre-treatment vessels, valves, membranes, booster pumps, and electrical controls built for turnkey RO system integrators.',
+      'Matched FRP vessels, MPV valves, 4021/4040/8040 RO membranes, booster pumps, chemical dosing pumps, and genuine RO parts for plant builders.',
     scope: 'OEM & Plant Builders',
   },
 ];
@@ -528,27 +528,27 @@ export const APPLICATIONS = [
 export const WHY_CHOOSE_POINTS = [
   {
     number: '01',
-    title: 'Wide Product Range',
+    title: 'Complete Water Treatment Range',
     description:
-      'Source FRP vessels, multiport valves, membranes, pumps, electrical parts, and media from one consistent catalogue.',
+      'Source FRP vessels (844–4872), multiport valves (25 NB & 40 NB), iron removal media, RO membranes, dosing pumps, and RO parts in Kerala.',
   },
   {
     number: '02',
-    title: 'Quality Components',
+    title: 'Built for Kerala Water Conditions',
     description:
-      'Every component is selected for dependable pressure handling, clean fitment, and steady day-to-day performance.',
+      'Reliable filtration components proven against high borewell iron content, sediment, turbidity, and hard water scaling.',
   },
   {
     number: '03',
     title: 'Guidance in Choosing the Right Size',
     description:
-      'Practical support matching vessel diameters, valve port sizes, and GPD ratings to your actual flow and water conditions.',
+      'Practical support matching FRP vessel diameters, MPV port sizes, and commercial or industrial RO membrane ratings to your flow.',
   },
   {
     number: '04',
-    title: 'Quick Response to Enquiries',
+    title: 'Fast Kerala Supply & Support',
     description:
-      'Direct enquiry routing by email or WhatsApp so contractors, facilities, and homeowners get clear answers without delay.',
+      'Direct enquiry routing by phone, email, or WhatsApp from Karunagappally so contractors, facilities, and homeowners get prompt answers.',
   },
 ];
 

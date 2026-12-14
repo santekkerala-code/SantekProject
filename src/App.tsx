@@ -147,7 +147,7 @@ const BrandLogo: React.FC<BrandLogoProps> = ({ size = 'header' }) => {
   return (
     <img
       src="assets/logo.png"
-      alt="santek logo"
+      alt="SANTEK Kerala water treatment and filtration logo"
       width={size === 'header' ? 140 : 160}
       height={size === 'header' ? 36 : 42}
       referrerPolicy="no-referrer"
@@ -628,7 +628,7 @@ export default function App() {
             <div className="max-w-3xl mx-auto text-center">
               <p className="text-xs sm:text-sm tracking-[0.22em] text-[#C9B37E] font-medium mb-5">
                 <span className="lowercase">santek</span>{' '}
-                <span className="uppercase">Water Treatment Systems &amp; Components</span>
+                <span className="uppercase">Kerala · Water Treatment Systems &amp; RO Parts</span>
               </p>
 
               <h1 className="font-display text-4xl sm:text-6xl lg:text-[64px] font-semibold tracking-tight text-[#E8F1F8] leading-[1.12]">
@@ -636,9 +636,9 @@ export default function App() {
               </h1>
 
               <p className="mt-6 text-base sm:text-lg text-[#B7C8D8] leading-relaxed max-w-2xl mx-auto">
-                Reliable water filtration and treatment hardware—from FRP pressure vessels,
-                multiport valves, and filtration media to RO membranes, pumps, and purifiers for
-                homes, commercial buildings, and industrial plants.
+                Trusted across Kerala for water filtration, water purification, and industrial RO
+                plants—supplying the best FRP vessels (844–4872), multiport valves (MPV), iron
+                removal media, RO membranes, booster &amp; dosing pumps, and genuine RO parts.
               </p>
 
               <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -663,21 +663,21 @@ export default function App() {
               <div className="gold-divider mb-7" />
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
                 <div>
-                  <p className="text-sm font-semibold text-[#E8F1F8]">Wide Product Range</p>
+                  <p className="text-sm font-semibold text-[#E8F1F8]">Best FRP Vessels in Kerala</p>
                   <p className="mt-1 text-xs sm:text-sm text-[#B7C8D8]">
-                    Vessels, valves, membranes, media, and purifier components
+                    Sizes 844 to 4872, 25 NB &amp; 40 NB multiport valves, and genuine RO parts
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-[#E8F1F8]">Quality Components</p>
+                  <p className="text-sm font-semibold text-[#E8F1F8]">Iron &amp; Hard Water Control</p>
                   <p className="mt-1 text-xs sm:text-sm text-[#B7C8D8]">
-                    Built for consistent fitment and dependable daily operation
+                    Targeted water iron content removal, MnO2 media &amp; sediment filtration
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-[#E8F1F8]">Expert Guidance</p>
+                  <p className="text-sm font-semibold text-[#E8F1F8]">Commercial &amp; Industrial RO</p>
                   <p className="mt-1 text-xs sm:text-sm text-[#B7C8D8]">
-                    Practical sizing assistance for residential and plant requirements
+                    80 GPD, 4021, 4040 &amp; 8040 RO membranes, booster pumps &amp; dosing pumps
                   </p>
                 </div>
               </div>
@@ -700,20 +700,21 @@ export default function App() {
               {/* Editable Company Introduction */}
               <div className="lg:col-span-5">
                 <p className="text-xs tracking-[0.2em] uppercase text-[#C9B37E] font-medium mb-3">
-                  About <span className="lowercase">santek</span>
+                  About <span className="lowercase">santek</span> Kerala
                 </p>
                 <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#E8F1F8] leading-tight">
-                  Dependable water treatment supply for homes and industry
+                  Dependable water filtration &amp; purification supply in Kerala
                 </h2>
                 <p className="mt-5 text-base text-[#B7C8D8] leading-relaxed">
-                  santek supplies carefully selected water filter and water treatment components
-                  designed for residential households, commercial facilities, and industrial RO
-                  plants. Whether you are building a multi-stage pre-treatment skid or replacing a
-                  household cartridge, we focus on supplying the right part cleanly and promptly.
+                  SANTEK Water Treatment supplies tested water filtration, water purification, and
+                  RO parts engineered for Kerala households, commercial RO plants, and industrial RO
+                  facilities. From Karunagappally across all of Kerala, we deliver durable FRP
+                  vessels, multiport valves, and specialized iron removal media promptly.
                 </p>
                 <p className="mt-4 text-base text-[#B7C8D8] leading-relaxed">
-                  Clean water depends on every stage working together—from durable pressure vessels
-                  and smooth multiport valves to specialized media and purification elements.
+                  Clean water depends on every stage working together—from hard water and sediment
+                  filtration inside FRP pressure vessels to high-rejection RO membranes and chemical
+                  dosing pumps.
                 </p>
               </div>
 
@@ -729,7 +730,7 @@ export default function App() {
                     </h3>
                     <p className="text-sm text-[#B7C8D8] leading-relaxed">
                       Components chosen for reliable sealing, pressure endurance, and steady
-                      filtration output across varied water conditions.
+                      filtration output across Kerala borewell and surface water.
                     </p>
                   </div>
                 </article>
@@ -743,8 +744,8 @@ export default function App() {
                       Range
                     </h3>
                     <p className="text-sm text-[#B7C8D8] leading-relaxed">
-                      Complete coverage across FRP vessel sizes, multiport valves, RO membranes,
-                      pumps, SMPS units, and treatment media.
+                      Complete inventory of FRP vessels (844–4872), multiport valves (25 NB &amp;
+                      40 NB), RO membranes, booster &amp; dosing pumps, and media.
                     </p>
                   </div>
                 </article>
@@ -758,8 +759,8 @@ export default function App() {
                       Support
                     </h3>
                     <p className="text-sm text-[#B7C8D8] leading-relaxed">
-                      Straightforward help selecting compatible vessel openings, port sizes, and
-                      membrane capacities for your application.
+                      Straightforward help selecting vessel sizes, MPV valve ports, iron removal
+                      media, and commercial or industrial RO elements.
                     </p>
                   </div>
                 </article>
@@ -775,14 +776,15 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl">
               <p className="text-xs tracking-[0.2em] uppercase text-[#C9B37E] font-medium mb-3">
-                Water Filtration Explained
+                Water Filtration Kerala · Explained
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#E8F1F8]">
-                How a balanced water treatment system works
+                How a balanced water filtration &amp; purification system works
               </h2>
               <p className="mt-4 text-base text-[#B7C8D8] leading-relaxed">
-                Effective water treatment follows a logical sequence—protecting finer components
-                at each step while addressing sediment, odor, hardness, iron, and dissolved salts.
+                Effective water purification in Kerala follows a structured sequence—addressing
+                sediment, odor, hardness, water iron content removal, and dissolved salts at each
+                stage.
               </p>
             </div>
 
@@ -811,15 +813,14 @@ export default function App() {
                   Why water treatment matters
                 </h3>
                 <p className="mt-4 text-sm sm:text-base text-[#B7C8D8] leading-relaxed">
-                  Untreated borewell, municipal, or surface water often carries suspended silt,
-                  chlorine, dissolved iron, or excess mineral hardness. Left unfiltered, these
-                  impurities stain fixtures, leave scale inside heaters and boilers, alter drinking
-                  taste, and shorten the service life of piping and machinery.
+                  Untreated borewell, well, or municipal water across Kerala often carries suspended
+                  silt, dissolved iron, or mineral hardness. Left unfiltered, iron staining and hard
+                  water scale damage bathroom fittings, boilers, and RO membranes.
                 </p>
                 <p className="mt-4 text-sm sm:text-base text-[#B7C8D8] leading-relaxed">
-                  Matching each stage—pre-filtration, media treatment, and membrane purification—to
-                  the actual condition of your incoming water keeps downstream equipment protected
-                  and delivers consistent quality at every tap.
+                  Combining hard water and sediment filtration, iron removal media in FRP vessels,
+                  and RO membrane purification protects household plumbing as well as commercial and
+                  industrial RO plants.
                 </p>
               </div>
 
@@ -887,12 +888,13 @@ export default function App() {
                   Product Catalogue
                 </p>
                 <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#E8F1F8]">
-                  Water treatment &amp; filtration products
+                  FRP vessels, water filtration &amp; RO plant parts
                 </h2>
                 <p className="mt-3 text-base text-[#B7C8D8]">
-                  Search by product name or vessel size, filter by category, or select{' '}
+                  Search by product name, FRP size (844–4872), or RO membrane (80 GPD–8040), filter
+                  by category, or select{' '}
                   <strong className="font-medium text-[#E8F1F8]">Show Products</strong> to view
-                  individual sizes and enquire directly.
+                  models and enquire directly.
                 </p>
               </div>
 
@@ -1565,8 +1567,9 @@ export default function App() {
                 <BrandLogo size="footer" />
               </a>
               <p className="mt-4 text-sm text-[#B7C8D8] leading-relaxed max-w-sm">
-                Supplier of water treatment and filtration hardware for residential homes,
-                commercial buildings, industries, and RO plants.
+                SANTEK Kerala distributor for FRP vessels (844–4872), multiport valves, iron
+                removal media, commercial &amp; industrial RO membranes, booster pumps, dosing pumps,
+                and RO parts.
               </p>
             </div>
 
@@ -1605,22 +1608,22 @@ export default function App() {
                 </li>
                 <li>
                   <a href="#products" className="text-[#B7C8D8] hover:text-[#3CC8E8]">
+                    Iron Removal Media
+                  </a>
+                </li>
+                <li>
+                  <a href="#products" className="text-[#B7C8D8] hover:text-[#3CC8E8]">
                     RO Membranes
                   </a>
                 </li>
                 <li>
                   <a href="#products" className="text-[#B7C8D8] hover:text-[#3CC8E8]">
-                    SMPS Units
+                    Booster &amp; Dosing Pumps
                   </a>
                 </li>
                 <li>
                   <a href="#products" className="text-[#B7C8D8] hover:text-[#3CC8E8]">
-                    Booster Pumps
-                  </a>
-                </li>
-                <li>
-                  <a href="#products" className="text-[#B7C8D8] hover:text-[#3CC8E8]">
-                    Filter Media
+                    RO Parts &amp; Media
                   </a>
                 </li>
               </ul>

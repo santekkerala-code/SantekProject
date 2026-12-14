@@ -9,7 +9,7 @@ const BUSINESS_CONFIG = {
   email: 'santekkerala@gmail.com',
   address: 'UNITECH WATER TREATMENT TECHNOLOGY, KARUNAGAPPALLY',
   whatsappNumber: '+91 8111902730',
-  websiteUrl: '[YOUR WEBSITE URL]',
+  websiteUrl: 'https://santekkerala.in',
   workingHours: 'Mon-Sat 9:00 AM - 6:00 PM',
   locationUrl: 'https://maps.app.goo.gl/E7FBazPSLMcEKxsS6',
   // Google Maps embed URL centered on the Karunagappally location
@@ -33,9 +33,9 @@ const PRODUCT_CATALOG = [
     imageFit: 'cover',
     imagePosition: 'bottom',
     imageBleed: true,
-    alt: 'santek premium iron removal media 25 kg bag and granules',
+    alt: 'SANTEK Kerala iron removal media 25 kg bag for water iron content removal',
     shortDescription:
-      'Specialized catalytic filtration media formulated to oxidize and trap dissolved iron from borewell and raw water.',
+      'Specialized catalytic filtration media for water iron content removal in Kerala borewell and open-well water.',
     enquiryName: 'Iron Removal Media',
   },
   {
@@ -45,9 +45,9 @@ const PRODUCT_CATALOG = [
     iconType: 'frp',
     image: 'assets/aistudio/VESSELS_IMG_c10d5d50.png',
     imageFit: 'contain',
-    alt: 'santek FRP pressure vessel range for water filtration systems',
+    alt: 'Best FRP pressure vessels in Kerala sizes 844 to 4872 by SANTEK',
     shortDescription:
-      'Corrosion-resistant fiberglass pressure tanks built for residential, commercial, and industrial filtration media beds.',
+      'Best FRP vessels in Kerala (sizes 844 to 4872)—corrosion-resistant fiberglass pressure tanks built for hard water, sediment filtration, commercial RO plants, and industrial RO skids.',
     variants: [
       {
         id: 'frp-844',
@@ -175,9 +175,9 @@ const PRODUCT_CATALOG = [
     iconType: 'valve',
     image: 'assets/aistudio/mpvs_photo_e8b1770a.png',
     imageFit: 'contain',
-    alt: 'santek multiport control valves for filter and softener vessels',
+    alt: 'SANTEK multiport valves MPV 25 NB and 40 NB for FRP filter and softener vessels in Kerala',
     shortDescription:
-      'Precision manual multiport valves for smooth service, backwash, rinse, and regeneration cycles.',
+      'Precision manual multiport valves (MPV 25 NB & 40 NB) for smooth service, backwash, rinse, and regeneration cycles.',
     variants: [
       {
         id: 'mpv-25nb',
@@ -235,9 +235,9 @@ const PRODUCT_CATALOG = [
     imageFit: 'cover',
     imagePosition: 'bottom',
     imageBleed: true,
-    alt: 'santek coconut shell activated carbon 1050 IV 25 kg bag and granules',
+    alt: 'SANTEK coconut shell activated carbon 1050 IV 25 kg bag for water filtration Kerala',
     shortDescription:
-      'High-activity 1050 IV activated carbon media for reducing chlorine, organic compounds, odor, and off-taste.',
+      'High-activity 1050 IV coconut shell activated carbon media for chlorine, odor, color, and organic removal in home and commercial RO pre-treatment.',
     enquiryName: 'Carbon 1050 IV',
   },
   {
@@ -247,9 +247,9 @@ const PRODUCT_CATALOG = [
     iconType: 'pump',
     image: 'assets/aistudio/dosing_pump_372498c4.png',
     imageFit: 'contain',
-    alt: 'santek chemical dosing pump for water treatment plants',
+    alt: 'SANTEK chemical dosing pump for industrial RO plants and commercial water treatment in Kerala',
     shortDescription:
-      'Precision chemical dosing pump built for controlled antiscalant, chlorine, and pH treatment injection in water systems.',
+      'Precision chemical dosing pump for controlled antiscalant, chlorine, and pH treatment in commercial RO plants and industrial RO systems.',
     enquiryName: 'Dosing Pump',
   },
   {
@@ -261,9 +261,9 @@ const PRODUCT_CATALOG = [
     imageFit: 'cover',
     imagePosition: 'bottom',
     imageBleed: true,
-    alt: 'santek manganese dioxide MnO2 25 kg bag and granules',
+    alt: 'SANTEK manganese dioxide MnO2 iron removal media 25 kg bag in Kerala',
     shortDescription:
-      'Manganese dioxide (MnO2) granular media used in pressure vessels for targeted iron, manganese, and hydrogen sulfide reduction.',
+      'Manganese dioxide (MnO2) granular media used in FRP vessels for targeted water iron content removal, manganese, and hydrogen sulfide reduction.',
     enquiryName: 'MnO2 (Manganese Dioxide Media)',
   },
   {
@@ -273,9 +273,9 @@ const PRODUCT_CATALOG = [
     iconType: 'pump',
     image: 'assets/aistudio/booster_pump_dc958003.png',
     imageFit: 'contain',
-    alt: 'santek 100 GPD RO booster pump for membrane feed pressure',
+    alt: 'SANTEK 100 GPD RO booster pump and RO parts in Kerala',
     shortDescription:
-      'Quiet diaphragm booster pump providing steady operating pressure for 100 GPD RO membrane purification.',
+      'Quiet diaphragm RO booster pump and replacement RO parts delivering steady feed pressure for 80 GPD and 100 GPD RO membranes.',
     enquiryName: 'Booster Pump 100 GPD',
   },
   {
@@ -285,9 +285,9 @@ const PRODUCT_CATALOG = [
     iconType: 'membrane',
     image: 'assets/aistudio/membrane_small_6f7a54d2.png',
     imageFit: 'contain',
-    alt: 'santek reverse osmosis membranes for domestic and industrial water purification',
+    alt: 'SANTEK RO membranes 80 GPD, 100 GPD, 4021, 4040, and 8040 for commercial and industrial RO plants',
     shortDescription:
-      'High-rejection RO membrane elements for domestic purifiers as well as commercial and industrial RO plants.',
+      'High-rejection RO membranes (80 GPD, 100 GPD, 4021, 4040, 8040) for residential purifiers, commercial RO plants, and industrial RO skids.',
     variants: [
       {
         id: 'membrane-80-gpd',
